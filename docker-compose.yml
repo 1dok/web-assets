@@ -1,0 +1,27 @@
+
+services:
+  ysp-eva:
+    image: ghcr.io/1dok/ysp-eva:latest
+    container_name: ysp-eva
+    restart: unless-stopped
+
+    network_mode: host
+
+    volumes:
+      - ./data:/app/data
+
+    environment:
+      - TZ=Asia/Shanghai
+      - PYTHONUNBUFFERED=1
+      - YSP_DATA_DIR=/app/data
+      - YSP_ENGINE_PORT=18788
+      - HOST=127.0.0.1
+      - YSP_LINKS_PER_DEVICE=4
+      - YSP_ZAP_DEBOUNCE=10
+      - YSP_ONLY_4K_DEVICE=1
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
